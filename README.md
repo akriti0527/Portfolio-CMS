@@ -1,12 +1,111 @@
-# React + Vite
+# 📌 Portfolio CMS (React + Node.js + MongoDB)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple **Portfolio CMS** where you can manage your profile and projects using a custom **Node.js backend** and a **React (Vite) frontend**.  
+Includes:
+- **Public Portfolio Page** → displays About info + Projects.  
+- **Admin Panel** → full CRUD (Create, Read, Update, Delete) for managing content.  
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack
+- **Frontend:** React + Vite + Axios + React Router  
+- **Backend:** Node.js + Express + MongoDB (Mongoose)  
+- **Database:** MongoDB (local or Atlas)  
 
-## Expanding the ESLint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📂 Project Structure
+portfolio-cms/
+├── backend/ # Node.js + Express + MongoDB
+└── frontend/ # Vite + React
+
+yaml
+Copy code
+
+---
+
+## ⚙️ Setup Instructions
+
+### 1️⃣ Clone Repository
+```bash
+git clone <your-repo-url>
+cd portfolio-cms
+2️⃣ Backend Setup
+bash
+Copy code
+cd backend
+npm install
+Run MongoDB (local):
+
+bash
+Copy code
+mongod
+Start backend:
+
+bash
+Copy code
+node server.js
+Backend will run at → http://localhost:5000
+
+3️⃣ Frontend Setup
+bash
+Copy code
+cd frontend
+npm install
+npm run dev
+Frontend will run at → http://localhost:5173
+
+🔗 API Routes
+About
+Method	Endpoint	Description
+GET	/api/about	Get About info
+POST	/api/about	Create/Replace About
+PUT	/api/about	Update About info
+
+Example body:
+
+json
+Copy code
+{
+  "name": "Akriti Sharma",
+  "bio": "Full Stack MERN Developer",
+  "profileImage": "https://i.pravatar.cc/150"
+}
+Projects
+Method	Endpoint	Description
+GET	/api/projects	Get all projects
+POST	/api/projects	Add a new project
+PUT	/api/projects/:id	Update project by ID
+DELETE	/api/projects/:id	Delete project by ID
+
+Example body:
+
+json
+Copy code
+{
+  "title": "Expense Tracker",
+  "description": "Track daily expenses with charts",
+  "link": "https://github.com/akriti/expense-tracker"
+}
+🎨 Features
+Admin Panel (/admin) → manage About info + Projects (CRUD).
+
+Portfolio Page (/) → public-facing portfolio view.
+
+Data is stored in MongoDB.
+
+API + Frontend fully connected.
+
+🚀 Deployment
+Backend (Node.js) → Render / Railway
+
+Frontend (Vite) → Netlify / Vercel
+
+Update API URL in frontend (Admin.jsx + Portfolio.jsx) to your deployed backend.
+
+✨ Demo Workflow
+Visit /admin → Add About info + Projects.
+
+Visit / → See your public portfolio.
+
+Update or Delete projects → changes appear instantly.
